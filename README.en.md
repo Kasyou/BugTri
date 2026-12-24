@@ -10,6 +10,14 @@ Current version: **v0.1.0 MVP**.
 
 ---
 
+## Screenshots
+
+![BugTri Chinese workspace with the sample screenshot, rectangle/arrow annotations, PII mosaic and a populated bug form](docs/screenshots/01-workspace-zh.png)
+
+![BugTri English UI showing the 36 curated trilingual QA phrase cards and pitfall badges](docs/screenshots/02-phrases-en.png)
+
+![BugTri Japanese UI showing the native Japanese bug report preview ready for Jira / Backlog / Redmine](docs/screenshots/03-output-ja.png)
+
 ## Why BugTri
 
 - **Trilingual, not machine-translated**: each language has its own editable content plus 36 curated QA phrase cards with pitfalls, so reports read like a local team wrote them — not like a literal translation.

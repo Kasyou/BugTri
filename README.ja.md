@@ -10,6 +10,14 @@ BugTri は、QA エンジニア、対日オフショアのテスト担当者、�
 
 ---
 
+## 画面プレビュー
+
+![BugTri の中国語ワークスペース：サンプル画像に矩形・矢印・モザイク注釈を入れ、不具合フォームを入力した画面](docs/screenshots/01-workspace-zh.png)
+
+![BugTri の英語 UI：3言語 QA フレーズカード 36 選と注意点バッジ](docs/screenshots/02-phrases-en.png)
+
+![BugTri の日本語 UI：Jira / Backlog / Redmine にそのまま使える日本語の不具合レポートプレビュー](docs/screenshots/03-output-ja.png)
+
 ## BugTri を作った理由
 
 - **機械翻訳ではなく、3言語を書き分ける**：言語ごとに独立した入力欄があり、誤訳・文体の落とし穴付き QA フレーズカード 36 選で、現地チームに通じるレポートを書けます。

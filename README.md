@@ -10,6 +10,14 @@ BugTri 帮 QA 工程师、对日外包测试、双语技术支持与 SaaS 实施
 
 ---
 
+## 界面预览
+
+![BugTri 中文工作台：载入示例截图，使用矩形、箭头与马赛克完成标注并填写缺陷表单](docs/screenshots/01-workspace-zh.png)
+
+![BugTri 英文界面：36 张三语 QA 短语卡与易错点提示](docs/screenshots/02-phrases-en.png)
+
+![BugTri 日文界面：面向 Jira / Backlog / Redmine 的原生日语缺陷报告预览](docs/screenshots/03-output-ja.png)
+
 ## 为什么是 BugTri
 
 - **三语不是机翻**：三种语言各自有独立内容，搭配 36 张带「易错点」的 QA 短语卡，写出真正符合当地团队习惯的报告，而不是生硬直译。
