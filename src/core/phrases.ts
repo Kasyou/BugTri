@@ -1,0 +1,375 @@
+import type { PhraseCard, PhraseCategory, PhraseCategoryMeta } from './types';
+
+/**
+ * Category metadata. `zh` / `en` / `ja` are the labels shown in the UI and docs;
+ * `hint*` explains the type of bug each category covers.
+ */
+export const PHRASE_CATEGORY_META: readonly PhraseCategoryMeta[] = [
+  {
+    id: "ui",
+    zh: "UI / 交互",
+    en: "UI / Interaction",
+    ja: "UI / インタラクション",
+    hintZh: "按钮、弹窗、布局、滚动与状态反馈",
+    hintEn: "Buttons, dialogs, layout, scrolling and state feedback",
+    hintJa: "ボタン、ダイアログ、レイアウト、スクロール、状態表示",
+  },
+  {
+    id: "form",
+    zh: "表单 / 输入法与全半角",
+    en: "Forms / IME & Width",
+    ja: "フォーム / IME・全半角",
+    hintZh: "输入校验、输入法组合态、全角半角、空格与截断",
+    hintEn: "Validation, IME composition, full/half-width characters, spaces and truncation",
+    hintJa: "入力チェック、IME 変換中、全角・半角、空白、文字切れ",
+  },
+  {
+    id: "network",
+    zh: "网络 / 接口 / 性能",
+    en: "Network / API / Performance",
+    ja: "ネットワーク / API / パフォーマンス",
+    hintZh: "HTTP 状态码、超时、重复提交、CORS 与卡顿",
+    hintEn: "HTTP status codes, timeouts, double submits, CORS and sluggishness",
+    hintJa: "HTTP ステータス、タイムアウト、二重送信、CORS、動作の重さ",
+  },
+  {
+    id: "auth",
+    zh: "权限 / 会话 / 安全",
+    en: "Auth / Session / Security",
+    ja: "権限 / セッション / セキュリティ",
+    hintZh: "401/403、退出登录、越权访问与令牌泄露",
+    hintEn: "401/403, sign-out, broken access control and token leakage",
+    hintJa: "401/403、ログアウト、権限外アクセス、トークン漏えい",
+  },
+  {
+    id: "data",
+    zh: "状态 / 数据一致性",
+    en: "State / Data Consistency",
+    ja: "状態 / データ整合性",
+    hintZh: "计数、保存丢失、金额、时区、分页重复与状态不同步",
+    hintEn: "Counts, lost saves, money, time zones, duplicate pages and stale status",
+    hintJa: "件数、保存消失、金額、タイムゾーン、ページ重複、ステータス不一致",
+  },
+  {
+    id: "repro",
+    zh: "复现率与排查",
+    en: "Repro Rate & Triage",
+    ja: "再現率と切り分け",
+    hintZh: "复现概率、特定账号/首次操作、偶发问题与临时规避",
+    hintEn: "Reproduction rate, account/first-action conditions, intermittency and workarounds",
+    hintJa: "再現率、特定アカウント・初回操作、断続的な発生、回避策",
+  },
+];
+
+/**
+ * 36 curated trilingual QA / tech-support phrase cards (6 categories × 6 cards).
+ * Each card is a complete, ready-to-paste sentence in Chinese, English and Japanese,
+ * plus a short pitfall about mistranslations or tone.
+ */
+export const PHRASE_CARDS: readonly PhraseCard[] = [
+  /* ------------------------------ UI / 交互 ------------------------------ */
+  {
+    id: "ui-01",
+    category: "ui",
+    zh: "点击「保存」按钮后，页面没有任何响应。",
+    en: "Clicking the \"Save\" button produces no response.",
+    ja: "「保存」ボタンをクリックしても、画面に反応がありません。",
+    pitfall: "EN 用 produces no response，不写 \"no reaction\"；JA 不要写成「ボタンは反応しません」，避免把按钮当主语。",
+  },
+  {
+    id: "ui-02",
+    category: "ui",
+    zh: "页面一直显示加载中，超过 30 秒仍未完成。",
+    en: "The page stays on the loading indicator for more than 30 seconds and never finishes loading.",
+    ja: "ページの読み込み表示が30秒以上続き、完了しません。",
+    pitfall: "EN 用 stays on ... and never finishes，比 \"always loading\" 准确；JA「ずっと」偏口语，正式报告写「30秒以上続き」。",
+  },
+  {
+    id: "ui-03",
+    category: "ui",
+    zh: "弹窗打开后无法关闭，点击「×」或按 Esc 键均无效。",
+    en: "Once the dialog opens, it cannot be closed by clicking \"×\" or pressing Esc.",
+    ja: "ダイアログを開いた後、「×」をクリックしても Esc キーを押しても閉じられません。",
+    pitfall: "EN 区分 dialog（对话框）与 modal；JA 可能态用「閉じられません」，不要写「閉じません」。",
+  },
+  {
+    id: "ui-04",
+    category: "ui",
+    zh: "在窄屏下，底部按钮遮挡了表单内容。",
+    en: "On a narrow screen, the bottom button overlaps the form fields.",
+    ja: "画面幅が狭い場合、下部のボタンがフォームの入力欄に重なります。",
+    pitfall: "EN 用 narrow screen 更精确；JA 用「重なります」，不要直译成「カバーします」。",
+  },
+  {
+    id: "ui-05",
+    category: "ui",
+    zh: "必填项尚未填写，但「提交」按钮已变为可点击状态。",
+    en: "The \"Submit\" button becomes clickable even though required fields are still empty.",
+    ja: "必須項目が未入力のまま、「送信」ボタンがクリックできる状態になります。",
+    pitfall: "EN 用 becomes clickable，不写 \"can click\"；JA 描述状态变化用「～状態になります」。",
+  },
+  {
+    id: "ui-06",
+    category: "ui",
+    zh: "列表滚动到底部加载更多后，页面会自动跳回顶部。",
+    en: "After scrolling to the bottom of the list to load more items, the page jumps back to the top automatically.",
+    ja: "リストの最下部までスクロールして追加読み込みを行うと、ページが自動的に先頭へ戻ります。",
+    pitfall: "EN 用 jumps back to the top；JA「一番上」偏口语，报告里用「先頭」。",
+  },
+
+  /* -------------------- 表单 / 输入法与全半角 -------------------- */
+  {
+    id: "form-01",
+    category: "form",
+    zh: "在「邮政编码」输入框中输入全角数字「１２３４５６７」后，提示格式错误。",
+    en: "Entering full-width digits \"１２３４５６７\" in the \"Postal code\" field triggers a format error.",
+    ja: "「郵便番号」欄に全角数字「１２３４５６７」を入力すると、形式エラーが表示されます。",
+    pitfall: "EN 是 full-width digits，不是 \"large digits\"；JA 注意全角数字与半角数字不可混写。",
+  },
+  {
+    id: "form-02",
+    category: "form",
+    zh: "在「姓名」输入框中输入半角片假名「ﾔﾏﾀﾞ ﾀﾛｳ」后，保存失败。",
+    en: "Saving fails when half-width katakana \"ﾔﾏﾀﾞ ﾀﾛｳ\" is entered in the \"Full name\" field.",
+    ja: "「氏名」欄に半角カタカナ「ﾔﾏﾀﾞ ﾀﾛｳ」を入力すると、保存に失敗します。",
+    pitfall: "JA「半角カタカナ」是固定术语；EN 写 half-width katakana，不要缩成 \"half katakana\"。",
+  },
+  {
+    id: "form-03",
+    category: "form",
+    zh: "使用中文输入法输入拼音时，按回车确认候选词会直接提交表单。",
+    en: "While composing text with an IME, pressing Enter to confirm a candidate submits the form immediately.",
+    ja: "IME で変換中の候補を Enter キーで確定すると、そのままフォームが送信されます。",
+    pitfall: "EN 用 IME composition 表示输入法组合态；JA 用「変換中」，避免口语「エンター」。",
+  },
+  {
+    id: "form-04",
+    category: "form",
+    zh: "用户名前后带空格仍可注册，但登录时提示「用户不存在」。",
+    en: "A username with leading or trailing spaces can be registered, but login then fails with \"user not found.\"",
+    ja: "ユーザー名の前後に空白を入れたまま登録でき、ログイン時には「ユーザーが存在しません」と表示されます。",
+    pitfall: "EN 用 leading or trailing spaces；JA「前後の空白」；若特指全角或半角空格，请直接写出该字符。",
+  },
+  {
+    id: "form-05",
+    category: "form",
+    zh: "粘贴超过 100 个字符的文本时，内容被静默截断且没有任何提示。",
+    en: "Pasting more than 100 characters silently truncates the text with no warning.",
+    ja: "100文字を超えるテキストを貼り付けると、警告なしに内容が切り捨てられます。",
+    pitfall: "EN 用 silently truncates；JA「切り捨てられます」比外来语「カットされます」更清楚。",
+  },
+  {
+    id: "form-06",
+    category: "form",
+    zh: "在密码框中按 Enter 键不会登录，必须手动点击「登录」按钮。",
+    en: "Pressing Enter in the password field does not sign in; the user must click the \"Sign in\" button manually.",
+    ja: "パスワード欄で Enter キーを押してもログインできず、「ログイン」ボタンを手動でクリックする必要があります。",
+    pitfall: "EN 全文统一用 sign in 或 log in；JA 按键名前后留空格，写作「Enter キー」。",
+  },
+
+  /* --------------------- 网络 / 接口 / 性能 --------------------- */
+  {
+    id: "network-01",
+    category: "network",
+    zh: "点击「导出」后，接口 `POST /api/export` 返回 500，页面提示「服务器错误」。",
+    en: "After clicking \"Export\", the `POST /api/export` request returns 500 and the page shows \"Server error.\"",
+    ja: "「エクスポート」をクリックすると、`POST /api/export` が 500 を返し、画面に「サーバーエラー」と表示されます。",
+    pitfall: "EN 说 returns 500，不写 \"reports 500 error\"；JA 用「500 を返し」；不要把 500 笼统写成 \"server down\"。",
+  },
+  {
+    id: "network-02",
+    category: "network",
+    zh: "打开订单列表时，`GET /api/orders` 的响应时间超过 5 秒。",
+    en: "The `GET /api/orders` request takes more than 5 seconds to respond when the order list is opened.",
+    ja: "注文一覧を開くと、`GET /api/orders` の応答に5秒以上かかります。",
+    pitfall: "EN 用 takes ... to respond；JA「応答に～かかります」比「レスポンスタイムが長い」更直接。",
+  },
+  {
+    id: "network-03",
+    category: "network",
+    zh: "网络较慢时连续点击「提交」两次，会生成两条重复订单。",
+    en: "Clicking \"Submit\" twice on a slow network creates two duplicate orders.",
+    ja: "ネットワークが遅い状況で「送信」を2回クリックすると、注文が二重に登録されます。",
+    pitfall: "EN 用 duplicate orders，不写 \"double order\"；JA「二重登録」是测试报告常用表达。",
+  },
+  {
+    id: "network-04",
+    category: "network",
+    zh: "请求超时后页面没有重试机制，用户只能刷新整个页面。",
+    en: "After a request times out, the page offers no retry option, so the user has to reload the entire page.",
+    ja: "リクエストがタイムアウトしても再試行できず、ページ全体を再読み込みするしかありません。",
+    pitfall: "EN 动词是 times out，不是 \"timeout happens\"；JA「再試行」比口语「リトライ」更适合正式报告。",
+  },
+  {
+    id: "network-05",
+    category: "network",
+    zh: "保存时控制台报 `CORS policy` 错误，预检请求 `OPTIONS` 失败。",
+    en: "Saving triggers a `CORS policy` error in the console, and the `OPTIONS` preflight request fails.",
+    ja: "保存時にコンソールへ `CORS policy` エラーが出力され、プリフライト要求の `OPTIONS` が失敗します。",
+    pitfall: "EN 是 preflight request，不是 \"pre-check request\"；JA 写「プリフライトリクエスト」，注意长音。",
+  },
+  {
+    id: "network-06",
+    category: "network",
+    zh: "页面持续打开约 10 分钟后，滚动和输入明显卡顿，内存占用持续上升。",
+    en: "After the page has been open for about 10 minutes, scrolling and typing become noticeably laggy while memory usage keeps rising.",
+    ja: "ページを約10分間開いたままにすると、スクロールや入力が明らかに重くなり、メモリ使用量が増え続けます。",
+    pitfall: "EN 正式标题可用 sluggish 替换 laggy；JA 描述卡顿用「重くなります」，不要写口语「ラグい」。",
+  },
+
+  /* -------------------- 权限 / 会话 / 安全 -------------------- */
+  {
+    id: "auth-01",
+    category: "auth",
+    zh: "登录状态过期后，页面没有跳转到登录页，只提示「网络异常」。",
+    en: "When the session expires, the page does not redirect to the sign-in screen and only shows \"Network error.\"",
+    ja: "セッションの有効期限が切れるとログイン画面へ遷移せず、「ネットワークエラー」とだけ表示されます。",
+    pitfall: "EN 用 session expires；JA「有効期限が切れる」；401 是未认证，不要误写成 403。",
+  },
+  {
+    id: "auth-02",
+    category: "auth",
+    zh: "使用只读账号打开「用户管理」时，页面显示空白而非「无权限」提示。",
+    en: "A read-only account opening \"User Management\" sees a blank page instead of a \"Permission denied\" message.",
+    ja: "閲覧専用アカウントで「ユーザー管理」を開くと、「権限がありません」と表示されず空白ページになります。",
+    pitfall: "EN 403 对应 permission denied；JA「閲覧専用アカウント」比「読み取り専用ユーザー」自然。",
+  },
+  {
+    id: "auth-03",
+    category: "auth",
+    zh: "退出登录后按浏览器后退键，仍能看到之前缓存的页面。",
+    en: "After signing out, pressing the browser Back button still shows the previously cached page.",
+    ja: "ログアウト後にブラウザの「戻る」を押すと、キャッシュされた前の画面がそのまま表示されます。",
+    pitfall: "EN Back button 首字母大写，明确指浏览器按钮；JA 用「戻る」加引号，不写「バックボタン」。",
+  },
+  {
+    id: "auth-04",
+    category: "auth",
+    zh: "将 URL 中的订单 ID 改为其他用户的 ID 后，可以直接查看对方的订单详情。",
+    en: "Changing the order ID in the URL to another user's ID allows viewing that user's order details directly.",
+    ja: "URL の注文 ID を他ユーザーの ID に変更すると、そのユーザーの注文詳細を直接閲覧できます。",
+    pitfall: "EN 用 another user's ID；JA「他ユーザー」；中文不要只写「越权」而省略可复现的步骤。",
+  },
+  {
+    id: "auth-05",
+    category: "auth",
+    zh: "邀请链接中的令牌出现在访问日志和 Referer 请求头中。",
+    en: "The token in the invitation link is exposed in access logs and the Referer header.",
+    ja: "招待リンクのトークンがアクセスログと Referer に記録されています。",
+    pitfall: "EN 用 exposed in；JA 指 HTTP 头时保留原拼写「Referer」，不要音译成「リファラー」。",
+  },
+  {
+    id: "auth-06",
+    category: "auth",
+    zh: "在标签页 A 退出登录后，标签页 B 仍可继续提交表单。",
+    en: "After signing out in tab A, tab B can still submit forms.",
+    ja: "タブ A でログアウトした後も、タブ B ではフォームを送信できます。",
+    pitfall: "EN 用 tab A / tab B，不写 \"window A\"；JA 拉丁字母与「タブ」之间留半角空格并保持全篇一致。",
+  },
+
+  /* -------------------- 状态 / 数据一致性 -------------------- */
+  {
+    id: "data-01",
+    category: "data",
+    zh: "列表显示共 128 条记录，但实际只能翻到 120 条。",
+    en: "The list shows a total of 128 records, but only 120 can actually be viewed.",
+    ja: "一覧には全128件と表示されていますが、実際に閲覧できるのは120件までです。",
+    pitfall: "EN 用 records，不写笼统的 data；JA「全128件」与「120件まで」对照要清楚。",
+  },
+  {
+    id: "data-02",
+    category: "data",
+    zh: "页面提示「保存成功」，刷新后修改内容却丢失。",
+    en: "The page shows \"Saved successfully,\" but the changes are lost after refreshing.",
+    ja: "画面に「保存しました」と表示されますが、再読み込みすると変更内容が失われます。",
+    pitfall: "EN 刷新用 refreshing；JA 正式写「再読み込み」，不要用「リフレッシュ」；中文「刷新」不是 update。",
+  },
+  {
+    id: "data-03",
+    category: "data",
+    zh: "1,000 日元的订单使用 8% 优惠券后显示为 919 日元，少算了 1 日元。",
+    en: "A ¥1,000 order with an 8% coupon shows ¥919, which is ¥1 short.",
+    ja: "1,000円の注文に8%のクーポンを適用すると919円と表示され、1円不足しています。",
+    pitfall: "EN 用 short 表示少算的差额；JA「1円不足」；货币符号、千分位和小数位保持原格式。",
+  },
+  {
+    id: "data-04",
+    category: "data",
+    zh: "选择时区为 UTC+9 的日期后，列表显示为前一天。",
+    en: "After selecting a date in the UTC+9 time zone, the list shows the previous day.",
+    ja: "UTC+9 のタイムゾーンで日付を選択すると、一覧には前日と表示されます。",
+    pitfall: "EN 名词写 time zone（或统一写 timezone）；JA「前日」指日历上的前一天，不写「昨日」。",
+  },
+  {
+    id: "data-05",
+    category: "data",
+    zh: "按创建时间倒序排列后，第二页出现与第一页重复的记录。",
+    en: "After sorting by creation time descending, records from page 1 appear again on page 2.",
+    ja: "作成日時の降順で並べ替えると、2ページ目に1ページ目と同じレコードが再表示されます。",
+    pitfall: "EN 用 descending，不写 \"reverse order\"；JA「降順」；描述重复出现可用「再表示」或「重複」。",
+  },
+  {
+    id: "data-06",
+    category: "data",
+    zh: "将状态改为「已取消」后，详情页仍显示「处理中」。",
+    en: "After changing the status to \"Cancelled,\" the detail page still shows \"In progress.\"",
+    ja: "ステータスを「キャンセル済み」に変更した後も、詳細画面には「処理中」と表示されます。",
+    pitfall: "EN 用引号保留界面原文；JA 状态译名必须与界面一致，不要混用「キャンセル」和「取り消し」。",
+  },
+
+  /* -------------------- 复现率与排查 -------------------- */
+  {
+    id: "repro-01",
+    category: "repro",
+    zh: "在最新版 Chrome 中，按上述步骤操作 10 次可复现 5 次（约 50%）。",
+    en: "On the latest version of Chrome, following the steps above reproduces the issue 5 out of 10 times (about 50%).",
+    ja: "最新版の Chrome で上記の手順を10回実行すると、5回（約50%）再現します。",
+    pitfall: "EN 用 reproduces ... 5 out of 10 times，不写 \"5/10 probability\"；JA 用「再現率 50%」更简洁。",
+  },
+  {
+    id: "repro-02",
+    category: "repro",
+    zh: "该问题仅在使用测试账号 B 时出现，账号 A 无法复现。",
+    en: "The issue occurs only with test account B and cannot be reproduced with account A.",
+    ja: "本事象はテストアカウント B でのみ発生し、アカウント A では再現しません。",
+    pitfall: "JA 缺陷报告常用「本事象」；EN 用 occurs only with；中文「账号」不要与「账户」混用。",
+  },
+  {
+    id: "repro-03",
+    category: "repro",
+    zh: "该问题仅在登录后的首次操作中出现，再次操作则无法复现。",
+    en: "The issue appears only on the first action after signing in and cannot be reproduced on subsequent attempts.",
+    ja: "本事象はログイン後の初回操作時のみ発生し、2回目以降は再現しません。",
+    pitfall: "EN 用 first action after signing in；JA「初回操作時のみ」「2回目以降」是固定搭配。",
+  },
+  {
+    id: "repro-04",
+    category: "repro",
+    zh: "问题偶发出现，复现时控制台和网络面板均未发现报错。",
+    en: "The issue is intermittent, and no errors appear in the console or network panel when it occurs.",
+    ja: "本事象は断続的に発生し、再現時にコンソールとネットワークパネルにはエラーが表示されません。",
+    pitfall: "EN 用 intermittent，不写 \"sometimes happen\"；JA「断続的に発生」；中文「偶发」不等于「偶尔」。",
+  },
+  {
+    id: "repro-05",
+    category: "repro",
+    zh: "临时规避方法：刷新页面后可恢复正常，但重新进入该页面问题会再次出现。",
+    en: "Workaround: refreshing the page restores normal behavior, but the issue reappears when the page is opened again.",
+    ja: "回避策：ページを再読み込みすると正常に戻りますが、再度ページを開くと本事象が再発します。",
+    pitfall: "EN Workaround 是可数名词，不写 \"temporary solution\" 以免被当成已修复；JA 用「回避策」，中文写「临时规避」而非「解决方案」。",
+  },
+  {
+    id: "repro-06",
+    category: "repro",
+    zh: "该问题在 Windows 11 + 最新版 Chrome、语言设置为日语时必现，在 macOS 上未复现。",
+    en: "The issue always occurs on Windows 11 with the latest Chrome and the language set to Japanese, but does not reproduce on macOS.",
+    ja: "Windows 11 と最新版 Chrome の日本語環境で必ず発生し、macOS では再現しません。",
+    pitfall: "EN 用 always occurs 与 does not reproduce 并列；JA「日本語環境」更简洁；中文「必现」不是 \"must happen\"。",
+  },
+];
+
+/** Look up a category's display label for a UI locale. */
+export function getPhraseCategoryLabel(category: PhraseCategory, locale: 'zh' | 'en' | 'ja'): string {
+  const meta = PHRASE_CATEGORY_META.find((item) => item.id === category);
+  return meta ? meta[locale] : category;
+}

@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "BugTri — Trilingual QA Bug Report Card",
+  "short_name": "BugTri",
+  "version": "0.1.0",
+  "description": "100% local trilingual (ZH/EN/JA) QA bug report card with screenshot annotation and PII mosaic for Jira, Backlog, Redmine and Slack.",
+  "minimum_chrome_version": "114",
+  "permissions": ["activeTab", "storage", "sidePanel"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open BugTri side panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "index.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
